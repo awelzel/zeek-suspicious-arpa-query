@@ -10,8 +10,8 @@ export {
 
 event dns_request(c: connection, msg: dns_msg, query: string, qtype: count, qclass: count)
 	{
-	# qtype 1 is A, qtype 28 is AAAA
-	if ( qtype != DNS::PTR && (ends_with(query, ".ip6.arpa") || ends_with(query, ".in-addr.arpa")) )
+	# qtype 2 is NS and 43 is DS (reported in the wild)
+	if ( qtype != DNS::PTR && qtype != 2 && qtype != 43 && (ends_with(query, ".ip6.arpa") || ends_with(query, ".in-addr.arpa")) )
 		{
 		local nmsg = fmt("%s query for %s (%s)", DNS::query_types[qtype], query, DNS::classes[qclass]);
 		# Deduplicate on originator host.
