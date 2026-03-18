@@ -2,3 +2,5 @@
 script_dir = scripts
 test_command = cd testing && btest -d -c btest.cfg
 summary = Create a DNS::Supicious_Arpa_Query notice.log for non-PTR lookups of ip6.arpa and in-addr.arpa queries.
+depends =
+  zeek >=8.0
